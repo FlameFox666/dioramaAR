@@ -2,29 +2,29 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>dioramaAR</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+	<title>dioramaAR</title>
 
-  <link rel="stylesheet" href="src/css/styles.css">
+	<link rel="stylesheet" href="src/css/styles.css">
 
-  <!-- A-Frame and AR.js frameworks -->
-  <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
-  <script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
+	<!-- A-Frame and AR.js frameworks -->
+	<script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
+	<script src="https://raw.githack.com/AR-js-org/AR.js/master/aframe/build/aframe-ar.js"></script>
 </head>
 
 <body>
 
-  <a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
+	<a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
 
-    <!-- Hiro-marker -->
-    <a-marker preset="hiro" smooth="true" smoothCount="10" smoothTolerance="0.01" smoothThreshold="5">
-      <a-box position="0 0 0" scale="1 1 1" material="color: red"></a-box>
-    </a-marker>
+		<!-- Hiro-marker -->
+		<a-marker preset="hiro" smooth="true" smoothCount="10" smoothTolerance="0.01" smoothThreshold="5">
+			<a-box position="0 0 0" scale="1 1 1" material="color: red"></a-box>
+		</a-marker>
 
-    <!-- Камера -->
-    <a-entity camera></a-entity>
-  </a-scene>
+		<!-- Camera -->
+		<a-entity camera></a-entity>
+	</a-scene>
 
 </body>
 
