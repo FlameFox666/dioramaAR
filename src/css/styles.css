@@ -2,3 +2,27 @@ body {
     margin: 0;
     overflow: hidden;
 }
+
+.diorama-controls {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 9999;
+    display: flex;
+    gap: 10px;
+}
+
+.diorama-btn {
+    padding: 10px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s ease;
+}
+
+.diorama-btn:active {
+    background-color: #e0e0e0;
+}
