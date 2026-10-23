@@ -38,13 +38,34 @@ AFRAME.registerComponent('diorama', {
     }
 });
 
+AFRAME.registerComponent('diorama-camera', {
+    init: function () {
+        this.el.setAttribute('cursor', {
+            raycasterMode: 'mouse',
+            fuse: false
+        });
+        this.el.setAttribute('raycaster', {
+            objects: '.clickable'
+        });
+    }
+});
+
 function createModelElement(config) {
     const model = document.createElement('a-gltf-model');
+    model.classList.add('clickable');
     
     model.setAttribute('src', config.src);
     model.setAttribute('position', config.position || '0 0 0');
     model.setAttribute('rotation', config.rotation || '0 0 0');
     model.setAttribute('scale', config.scale || '1 1 1');
+
+    // onClick()
+    if (typeof config.onClick === 'function') {
+        model.addEventListener('click', (event) => {
+            event.stopPropagation();
+            config.onClick(model, event);
+        });
+    }
 
     return model;
 }
@@ -54,7 +75,5 @@ function switchDiorama(dioramaName, markerName) {
 
     if (marker) {
         marker.setAttribute('diorama', dioramaName);
-    } else {
-        console.warn(`Marker "${markerName}" not found!`);
     }
 }

@@ -10,6 +10,7 @@ body {
     z-index: 9999;
     display: flex;
     gap: 10px;
+    pointer-events: none;
 }
 
 .diorama-btn {
@@ -21,6 +22,7 @@ body {
     border-radius: 6px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
     transition: background-color 0.2s ease;
+    pointer-events: auto;
 }
 
 .diorama-btn:active {
