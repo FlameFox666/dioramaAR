@@ -3,13 +3,24 @@ window.DioramaRegistry = window.DioramaRegistry || [];
 window.DioramaRegistry.push(
     {
         diorama: 'test',
-        src: 'src/models/barrel/barrelpsx.gltf',
-        position: '0 0 0',
+        src: 'src/models/oldpc/retropc.gltf',
+        position: '0 1 0',
         rotation: '0 0 0',
-        scale: '0.5 0.5 0.5',
+        scale: '3 3 3',
 
-        onClick: () => {
-            switchDiorama('test2', 'hiro');
+        animation: {
+            property: 'rotation',
+            to: '0 360 0',
+            loop: true,
+            dur: 8000,
+            easing: 'linear',
+            // startEvents: 'animationStart',
+            pauseEvents: 'animationPause',
+            resumeEvents: 'animationResume'
+        },
+
+        onClick: (model) => {
+            toggleAutoAnimation(model);
         }
     }
 );

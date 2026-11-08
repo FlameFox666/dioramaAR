@@ -50,6 +50,8 @@ AFRAME.registerComponent('diorama-camera', {
     }
 });
 
+// models
+
 function createModelElement(config) {
     const model = document.createElement('a-gltf-model');
     model.classList.add('clickable');
@@ -58,6 +60,22 @@ function createModelElement(config) {
     model.setAttribute('position', config.position || '0 0 0');
     model.setAttribute('rotation', config.rotation || '0 0 0');
     model.setAttribute('scale', config.scale || '1 1 1');
+
+    // simple animations
+    if (config.animation) {
+        if (typeof config.animation === 'object' && !config.animation.property) {
+            Object.entries(config.animation).forEach(([name, animData]) => {
+                model.setAttribute(`animation__${name}`, animData);
+            });
+        } else {
+            model.setAttribute('animation', config.animation);
+        }
+    }
+
+    // blender animations
+    if (config.animationMixer) {
+        model.setAttribute('animation-mixer', config.animationMixer);
+    }
 
     // onClick()
     if (typeof config.onClick === 'function') {
@@ -70,10 +88,44 @@ function createModelElement(config) {
     return model;
 }
 
+// dioramas
+
 function switchDiorama(dioramaName, markerName) {
     const marker = document.querySelector(`a-marker[preset="${markerName}"]`);
 
     if (marker) {
         marker.setAttribute('diorama', dioramaName);
+    }
+}
+
+// animations
+
+function toggleAnimation(
+    model, startEvent = 'animationStart', pauseEvent = 'animationPause', resumeEvent = 'animationResume') {
+    if (!model.dataset.started) {
+        model.emit(startEvent);
+        model.dataset.started = 'true';
+        model.dataset.playing = 'true';
+        return;
+    }
+
+    if (model.dataset.playing === 'true') {
+        model.emit(pauseEvent);
+        model.dataset.playing = 'false';
+    } else {
+        model.emit(resumeEvent);
+        model.dataset.playing = 'true';
+    }
+}
+
+function toggleAutoAnimation(model, pauseEvent = 'animationPause', resumeEvent = 'animationResume') {
+    const isPlaying = model.dataset.playing !== 'false';
+
+    if (isPlaying) {
+        model.emit(pauseEvent);
+        model.dataset.playing = 'false';
+    } else {
+        model.emit(resumeEvent);
+        model.dataset.playing = 'true';
     }
 }
