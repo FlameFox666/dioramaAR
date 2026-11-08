@@ -28,13 +28,24 @@ window.DioramaRegistry.push(
 window.DioramaRegistry.push(
     {
         diorama: 'test2',
-        src: 'src/models/barrel/barrelpsx.gltf',
-        position: '0 0 0',
-        rotation: '90 90 90',
-        scale: '0.5 0.5 0.5',
+        src: 'src/models/oldpc/retropc.gltf',
+        position: '0 1 0',
+        rotation: '0 0 0',
+        scale: '3 3 3',
 
-        onClick: () => {
-            switchDiorama('test', 'hiro');
+        animation: {
+            property: 'rotation',
+            to: '360 360 360',
+            loop: true,
+            dur: 8000,
+            easing: 'linear',
+            startEvents: 'animationStart',
+            pauseEvents: 'animationPause',
+            resumeEvents: 'animationResume'
+        },
+
+        onClick: (model) => {
+            toggleAnimation(model);
         }
     }
 );

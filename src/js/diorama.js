@@ -64,8 +64,8 @@ function createModelElement(config) {
     // simple animations
     if (config.animation) {
         if (typeof config.animation === 'object' && !config.animation.property) {
-            Object.entries(config.animation).forEach(([name, animData]) => {
-                model.setAttribute(`animation__${name}`, animData);
+            Object.entries(config.animation).forEach(([name, animationData]) => {
+                model.setAttribute(`animation__${name}`, animationData);
             });
         } else {
             model.setAttribute('animation', config.animation);
