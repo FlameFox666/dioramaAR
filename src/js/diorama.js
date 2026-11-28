@@ -66,25 +66,24 @@ AFRAME.registerComponent('swipeable', {
     },
 
     init: function () {
-        this.isTouching = false;
+        this.isDragging = false;
         this.startX = 0;
         this.startY = 0;
 
-        this.onTouchStart = (element) => {
-            if (element.touches.length !== 1) return;
+        const handleStart = (x, y, target) => {
+            if (target !== this.el.sceneEl?.canvas) return;
 
-            this.isTouching = true;
+            this.isDragging = true;
             isSwiping = false;
-            
-            this.startX = element.touches[0].clientX;
-            this.startY = element.touches[0].clientY;
+            this.startX = x;
+            this.startY = y;
         };
 
-        this.onTouchMove = (element) => {
-            if (!this.isTouching || element.touches.length !== 1) return;
+        const handleMove = (x, y) => {
+            if (!this.el.object3D.visible || !this.isDragging) return;
 
-            const deltaX = element.touches[0].clientX - this.startX;
-            const deltaY = element.touches[0].clientY - this.startY;
+            const deltaX = x - this.startX;
+            const deltaY = y - this.startY;
 
             if (Math.abs(deltaX) > 5 || Math.abs(deltaY) > 5) {
                 isSwiping = true;
@@ -102,25 +101,57 @@ AFRAME.registerComponent('swipeable', {
                     }
                 }
 
-                this.startX = element.touches[0].clientX;
-                this.startY = element.touches[0].clientY;
+                this.startX = x;
+                this.startY = y;
             }
         };
 
-        this.onTouchEnd = () => {
-            this.isTouching = false;
+        const handleEnd = () => {
+            if (!this.isDragging) return;
+            this.isDragging = false;
             setTimeout(() => { isSwiping = false; }, 50);
         };
+
+        this.onTouchStart = (element) => {
+            if (element.touches.length !== 1) return;
+            handleStart(element.touches[0].clientX, element.touches[0].clientY, element.target);
+        };
+
+        this.onTouchMove = (element) => {
+            if (element.touches.length !== 1) return;
+            handleMove(element.touches[0].clientX, element.touches[0].clientY);
+        };
+
+        this.onTouchEnd = handleEnd;
+
+        this.onMouseDown = (element) => {
+            if (element.button !== 0) return;
+            handleStart(element.clientX, element.clientY, element.target);
+        };
+
+        this.onMouseMove = (element) => {
+            handleMove(element.clientX, element.clientY);
+        };
+
+        this.onMouseUp = handleEnd;
 
         window.addEventListener('touchstart', this.onTouchStart, { passive: true });
         window.addEventListener('touchmove', this.onTouchMove, { passive: true });
         window.addEventListener('touchend', this.onTouchEnd);
+
+        window.addEventListener('mousedown', this.onMouseDown);
+        window.addEventListener('mousemove', this.onMouseMove);
+        window.addEventListener('mouseup', this.onMouseUp);
     },
 
     remove: function () {
         window.removeEventListener('touchstart', this.onTouchStart);
         window.removeEventListener('touchmove', this.onTouchMove);
         window.removeEventListener('touchend', this.onTouchEnd);
+
+        window.removeEventListener('mousedown', this.onMouseDown);
+        window.removeEventListener('mousemove', this.onMouseMove);
+        window.removeEventListener('mouseup', this.onMouseUp);
     }
 });
 
