@@ -1,5 +1,7 @@
 window.DioramaRegistry = window.DioramaRegistry || [];
 
+let isSwiping = false;
+
 AFRAME.registerComponent('diorama', {
     schema: {
         type: 'string',
@@ -50,6 +52,76 @@ AFRAME.registerComponent('diorama-camera', {
     }
 });
 
+AFRAME.registerComponent('swipeable', {
+    schema: {
+        axis: {
+            type: 'string',
+            default: 'both',
+            oneOf: ['horizontal', 'vertical', 'both']
+        },
+        speed: {
+            type: 'number',
+            default: 0.01
+        }
+    },
+
+    init: function () {
+        this.isTouching = false;
+        this.startX = 0;
+        this.startY = 0;
+
+        this.onTouchStart = (element) => {
+            if (element.touches.length !== 1) return;
+            this.isTouching = true;
+            isSwiping = false;
+            this.startX = element.touches[0].clientX;
+            this.startY = element.touches[0].clientY;
+        };
+
+        this.onTouchMove = (element) => {
+            if (!this.isTouching || element.touches.length !== 1) return;
+
+            const deltaX = element.touches[0].clientX - this.startX;
+            const deltaY = element.touches[0].clientY - this.startY;
+
+            if (Math.abs(deltaX) > 5 || Math.abs(deltaY) > 5) {
+                isSwiping = true;
+            }
+
+            if (isSwiping) {
+                const { axis, speed } = this.data;
+
+                for (const model of this.el.children) {
+                    if (axis === 'horizontal' || axis === 'both') {
+                        model.object3D.rotation.y += deltaX * speed;
+                    }
+                    if (axis === 'vertical' || axis === 'both') {
+                        model.object3D.rotation.x += deltaY * speed;
+                    }
+                }
+
+                this.startX = element.touches[0].clientX;
+                this.startY = element.touches[0].clientY;
+            }
+        };
+
+        this.onTouchEnd = () => {
+            this.isTouching = false;
+            setTimeout(() => { isSwiping = false; }, 50);
+        };
+
+        window.addEventListener('touchstart', this.onTouchStart, { passive: true });
+        window.addEventListener('touchmove', this.onTouchMove, { passive: true });
+        window.addEventListener('touchend', this.onTouchEnd);
+    },
+
+    remove: function () {
+        window.removeEventListener('touchstart', this.onTouchStart);
+        window.removeEventListener('touchmove', this.onTouchMove);
+        window.removeEventListener('touchend', this.onTouchEnd);
+    }
+});
+
 // models
 
 function createModelElement(config) {
@@ -90,14 +162,16 @@ function createModelElement(config) {
 
 // dioramas
 
+
 function switchDiorama(dioramaName, markerName) {
-    const marker = document.querySelector(`a-marker[preset="${markerName}"]`);
+    const marker = document.querySelector(
+        `a-marker[preset="${markerName}"], a-marker[value="${markerName}"]`
+    );
 
     if (marker) {
         marker.setAttribute('diorama', dioramaName);
     }
 }
-
 // animations
 
 function toggleAnimation(

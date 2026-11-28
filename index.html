@@ -23,13 +23,20 @@
 
 <body>
 	<div class="diorama-controls">
-        <button class="diorama-btn" onclick="switchDiorama('test', 'hiro')">1</button>
-        <button class="diorama-btn" onclick="switchDiorama('test2', 'hiro')">2</button>
+        <button class="diorama-btn" onclick="switchDiorama('test', '0')">1</button>
+        <button class="diorama-btn" onclick="switchDiorama('test2', '0')">2</button>
     </div>
 
-	<a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false;">
-		<a-marker preset="hiro" diorama="test"></a-marker>
-
+	<a-scene embedded arjs="sourceType: webcam; debugUIEnabled: false; detectionMode: mono_and_matrix; matrixCodeType: 4x4_BCH_13_9_3;">
+		<a-marker type="barcode" value="0" diorama="test" swipeable></a-marker>
+		<!-- <a-marker type="barcode" value="1" diorama="test" swipeable></a-marker> -->
+		<!-- <a-marker type="barcode" value="2" diorama="test" swipeable></a-marker> -->
+		<!-- <a-marker type="barcode" value="3" diorama="test" swipeable></a-marker> -->
+		<!-- <a-marker type="barcode" value="4" diorama="test" swipeable></a-marker> -->
+		<!-- <a-marker type="barcode" value="5" diorama="test" swipeable></a-marker> -->
+		<!-- <a-marker type="barcode" value="6" diorama="test" swipeable></a-marker> -->
+		<!-- <a-marker type="barcode" value="7" diorama="test" swipeable></a-marker> -->
+		
 		<a-entity camera diorama-camera></a-entity>
 	</a-scene>
 </body>

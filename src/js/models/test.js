@@ -8,44 +8,44 @@ window.DioramaRegistry.push(
         rotation: '0 0 0',
         scale: '2 2 2',
 
-        animation: {
-            property: 'rotation',
-            to: '0 360 0',
-            loop: true,
-            dur: 8000,
-            easing: 'linear',
-            // startEvents: 'animationStart',
-            pauseEvents: 'animationPause',
-            resumeEvents: 'animationResume'
-        },
+        // animation: {
+        //     property: 'rotation',
+        //     to: '0 360 0',
+        //     loop: true,
+        //     dur: 8000,
+        //     easing: 'linear',
+        //     // startEvents: 'animationStart',
+        //     pauseEvents: 'animationPause',
+        //     resumeEvents: 'animationResume'
+        // },
 
-        onClick: (model) => {
-            toggleAutoAnimation(model);
-        }
+        // onClick: (model) => {
+        //     toggleAutoAnimation(model);
+        // }
     }
 );
 
 window.DioramaRegistry.push(
     {
         diorama: 'test2',
-        src: 'src/models/oldpc/retropc.gltf',
+        src: 'src/models/barrel/barrelpsx.gltf',
         position: '0 1 0',
         rotation: '0 0 0',
         scale: '2 2 2',
 
-        animation: {
-            property: 'rotation',
-            to: '360 360 360',
-            loop: true,
-            dur: 8000,
-            easing: 'linear',
-            startEvents: 'animationStart',
-            pauseEvents: 'animationPause',
-            resumeEvents: 'animationResume'
-        },
+        // animation: {
+        //     property: 'rotation',
+        //     to: '360 360 360',
+        //     loop: true,
+        //     dur: 8000,
+        //     easing: 'linear',
+        //     startEvents: 'animationStart',
+        //     pauseEvents: 'animationPause',
+        //     resumeEvents: 'animationResume'
+        // },
 
-        onClick: (model) => {
-            toggleAnimation(model);
-        }
+        // onClick: (model) => {
+        //     toggleAnimation(model);
+        // }
     }
 );
