@@ -4,9 +4,9 @@ window.DioramaRegistry.push(
     {
         diorama: 'test',
         src: 'src/models/oldpc/retropc.gltf',
-        position: '0 1 0',
-        rotation: '0 0 0',
-        scale: '2 2 2',
+        position: '0 3 0',
+        rotation: '-90 0 0',
+        scale: '3 3 3',
 
         // animation: {
         //     property: 'rotation',

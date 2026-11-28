@@ -1,7 +1,5 @@
 window.DioramaRegistry = window.DioramaRegistry || [];
 
-let isSwiping = false;
-
 AFRAME.registerComponent('diorama', {
     schema: {
         type: 'string',
@@ -54,6 +52,11 @@ AFRAME.registerComponent('diorama-camera', {
 
 AFRAME.registerComponent('swipeable', {
     schema: {
+        place: {
+            type: 'string',
+            default: 'table',
+            oneOf: ['table', 'wall']
+        },
         axis: {
             type: 'string',
             default: 'both',
@@ -67,14 +70,18 @@ AFRAME.registerComponent('swipeable', {
 
     init: function () {
         this.isDragging = false;
+        this.isSwiping = false;
         this.startX = 0;
         this.startY = 0;
+
+        this.axisHorizontal = new THREE.Vector3();
+        this.axisVertical = new THREE.Vector3(1, 0, 0);
 
         const handleStart = (x, y, target) => {
             if (target !== this.el.sceneEl?.canvas) return;
 
             this.isDragging = true;
-            isSwiping = false;
+            this.isSwiping = false;
             this.startX = x;
             this.startY = y;
         };
@@ -86,18 +93,24 @@ AFRAME.registerComponent('swipeable', {
             const deltaY = y - this.startY;
 
             if (Math.abs(deltaX) > 5 || Math.abs(deltaY) > 5) {
-                isSwiping = true;
+                this.isSwiping = true;
             }
 
-            if (isSwiping) {
-                const { axis, speed } = this.data;
+            if (this.isSwiping) {
+                const { place, axis, speed } = this.data;
+
+                if (place === 'wall') {
+                    this.axisHorizontal.set(0, 0, -1);
+                } else {
+                    this.axisHorizontal.set(0, 1, 0);
+                }
 
                 for (const model of this.el.children) {
                     if (axis === 'horizontal' || axis === 'both') {
-                        model.object3D.rotation.y += deltaX * speed;
+                        model.object3D.rotateOnWorldAxis(this.axisHorizontal, deltaX * speed);
                     }
                     if (axis === 'vertical' || axis === 'both') {
-                        model.object3D.rotation.x += deltaY * speed;
+                        model.object3D.rotateOnWorldAxis(this.axisVertical, deltaY * speed);
                     }
                 }
 
@@ -109,7 +122,7 @@ AFRAME.registerComponent('swipeable', {
         const handleEnd = () => {
             if (!this.isDragging) return;
             this.isDragging = false;
-            setTimeout(() => { isSwiping = false; }, 50);
+            setTimeout(() => { this.isSwiping = false; }, 50);
         };
 
         this.onTouchStart = (element) => {
@@ -186,6 +199,7 @@ function createModelElement(config) {
     if (typeof config.onClick === 'function') {
         model.addEventListener('click', (event) => {
             event.stopPropagation();
+            if (model.parentElement?.components.swipeable?.isSwiping) return;
             config.onClick(model, event);
         });
     }
