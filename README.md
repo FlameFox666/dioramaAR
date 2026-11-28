@@ -8,7 +8,7 @@
 
 *WebAR site for [ETI](https://eti.edu.ua/).*
 
-<img src="src/images/qr-code.png" alt="QR-code" width="200">
+<img src="src/images/qr-code.png" alt="QR-code" width="300">
 
 <br>
 
