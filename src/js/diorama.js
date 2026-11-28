@@ -72,8 +72,10 @@ AFRAME.registerComponent('swipeable', {
 
         this.onTouchStart = (element) => {
             if (element.touches.length !== 1) return;
+
             this.isTouching = true;
             isSwiping = false;
+            
             this.startX = element.touches[0].clientX;
             this.startY = element.touches[0].clientY;
         };
