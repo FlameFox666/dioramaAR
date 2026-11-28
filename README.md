@@ -9,8 +9,6 @@
 
 *(scan to open on phone)*
 
-<br>
-
 ---
 
 ### Tech Stack
