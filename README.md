@@ -2,13 +2,12 @@
 
 # ~ dioramaAR ~
 
-[![GitHub Pages](https://img.shields.io/github/actions/workflow/status/FlameFox666/dioramaAR/pages/pages-build-deployment?label=GitHub%20Pages&style=flat&logo=github)](https://flamefox666.github.io/dioramaAR/)
-[![Live Demo](https://img.shields.io/badge/Open-WebAR-2EA44F?style=flat&logo=firefox&logoColor=white)](https://flamefox666.github.io/dioramaAR/)
-[![Stars](https://img.shields.io/github/stars/FlameFox666/dioramaAR?style=flat&logo=github)](https://github.com/FlameFox666/dioramaAR/stargazers)
-
 *WebAR site for [ETI](https://eti.edu.ua/).*
 
 <img src="src/images/qr-code.png" alt="QR-code" width="300">
+<br>
+
+*(scan to open on phone)*
 
 <br>
 
