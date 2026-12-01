@@ -4,7 +4,7 @@
 
 *WebAR site for [ETI](https://eti.edu.ua/).*
 
-<img src="src/images/qr-code.png" alt="QR-code" width="300">
+<img src="/images/qr-code.png" alt="QR-code" width="300">
 <br>
 
 *(scan to open on phone)*
