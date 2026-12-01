@@ -9,6 +9,16 @@
 
 *(scan to open on phone)*
 
+*[Model 1](./src/images/barcode1.png)*
+ | 
+*[Model 2](./src/images/barcode2.png)*
+ | 
+*[Model 3](./src/images/barcode3.png)*
+ | 
+*[Model 4](./src/images/barcode4.png)*
+ | 
+*[Model 5](./src/images/barcode5.png)*
+
 ---
 
 ### Tech Stack
