@@ -2,7 +2,7 @@ window.DioramaRegistry = window.DioramaRegistry || [];
 
 window.DioramaRegistry.push(
     {
-        diorama: 'test',
+        diorama: '90s',
         src: 'src/models/oldpc/retropc.gltf',
         position: '0 1.5 0',
         rotation: '-90 0 0',
@@ -27,7 +27,7 @@ window.DioramaRegistry.push(
 
 window.DioramaRegistry.push(
     {
-        diorama: 'test2',
+        diorama: '00s',
         src: 'src/models/imac/imac3g.gltf',
         position: '0 1.5 0',
         rotation: '-90 0 0',
