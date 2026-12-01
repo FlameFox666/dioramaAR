@@ -6,7 +6,7 @@ window.DioramaRegistry.push(
         src: 'src/models/oldpc/retropc.gltf',
         position: '0 3 0',
         rotation: '-90 0 0',
-        scale: '2 2 2',
+        scale: '1.2 1.2 1.2',
 
         // animation: {
         //     property: 'rotation',
