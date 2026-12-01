@@ -4,7 +4,7 @@ window.DioramaRegistry.push(
     {
         diorama: 'test',
         src: 'src/models/oldpc/retropc.gltf',
-        position: '0 3 0',
+        position: '0 1.5 0',
         rotation: '-90 0 0',
         scale: '1.2 1.2 1.2',
 
@@ -28,10 +28,10 @@ window.DioramaRegistry.push(
 window.DioramaRegistry.push(
     {
         diorama: 'test2',
-        src: 'src/models/barrel/barrelpsx.gltf',
-        position: '0 1 0',
-        rotation: '0 0 0',
-        scale: '0.5 0.5 0.5',
+        src: 'src/models/imac/imac3g.gltf',
+        position: '0 1.5 0',
+        rotation: '-90 0 0',
+        scale: '1.2 1.2 1.2',
 
         // animation: {
         //     property: 'rotation',
