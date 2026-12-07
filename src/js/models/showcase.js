@@ -31,7 +31,7 @@ window.DioramaRegistry.push(
         src: 'src/models/imac/imac3g.gltf',
         position: '0 1.5 0',
         rotation: '-90 0 0',
-        scale: '2 2 2',
+        scale: '3 3 3',
     }
 );
 
@@ -42,5 +42,15 @@ window.DioramaRegistry.push(
         position: '0 1.5 0',
         rotation: '90 0 180',
         scale: '2 2 2',
+    }
+);
+
+window.DioramaRegistry.push(
+    {
+        diorama: '10s',
+        src: 'src/models/thinkpad/thinkpad.gltf',
+        position: '0 1.5 0',
+        rotation: '-90 0 0',
+        scale: '0.5 0.5 0.5',
     }
 );
