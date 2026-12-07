@@ -6,7 +6,7 @@ window.DioramaRegistry.push(
         src: 'src/models/oldpc/retropc.gltf',
         position: '0 1.5 0',
         rotation: '-90 0 0',
-        scale: '1.2 1.2 1.2',
+        scale: '2 2 2',
 
         // animation: {
         //     property: 'rotation',
@@ -31,7 +31,7 @@ window.DioramaRegistry.push(
         src: 'src/models/imac/imac3g.gltf',
         position: '0 1.5 0',
         rotation: '-90 0 0',
-        scale: '1.2 1.2 1.2',
+        scale: '2 2 2',
     }
 );
 
@@ -40,7 +40,7 @@ window.DioramaRegistry.push(
         diorama: '80s',
         src: 'src/models/commandore/commandore.gltf',
         position: '0 1.5 0',
-        rotation: '-90 0 0',
-        scale: '1.2 1.2 1.2',
+        rotation: '90 0 180',
+        scale: '2 2 2',
     }
 );
