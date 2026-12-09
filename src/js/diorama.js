@@ -1,20 +1,59 @@
 window.DioramaRegistry = window.DioramaRegistry || [];
+const UNLOAD_DELAY_MS = 5000;
 
 AFRAME.registerComponent('diorama', {
     schema: {
         type: 'string',
-        default: "default"
+        default: 'default'
     },
 
-    init: function() {
+    init: function () {
         this.spawnedModels = [];
+        this.isLoaded = false;
+        this.unloadTimer = null;
+
+        this.onMarkerFound = () => {
+            if (this.unloadTimer) {
+                clearTimeout(this.unloadTimer);
+                this.unloadTimer = null;
+            }
+
+            if (!this.isLoaded) {
+                this.loadDiorama();
+            }
+        };
+
+        this.onMarkerLost = () => {
+            if (!this.isLoaded || this.unloadTimer) return;
+
+            this.unloadTimer = setTimeout(() => {
+                this.clearDiorama();
+                this.isLoaded = false;
+                this.unloadTimer = null;
+            }, UNLOAD_DELAY_MS);
+        };
+
+        this.el.addEventListener('markerFound', this.onMarkerFound);
+        this.el.addEventListener('markerLost', this.onMarkerLost);
     },
 
     update: function (oldData) {
         if (oldData === this.data) return;
 
-        this.clearDiorama();
+        if (this.unloadTimer) {
+            clearTimeout(this.unloadTimer);
+            this.unloadTimer = null;
+        }
 
+        this.clearDiorama();
+        this.isLoaded = false;
+
+        if (this.el.object3D.visible) {
+            this.loadDiorama();
+        }
+    },
+
+    loadDiorama: function () {
         const marker = this.el;
         const targetDiorama = this.data;
 
@@ -22,18 +61,27 @@ AFRAME.registerComponent('diorama', {
             if (config.diorama === targetDiorama) {
                 const model = createModelElement(config);
                 marker.appendChild(model);
-                
                 this.spawnedModels.push(model);
             }
         }
+
+        this.isLoaded = true;
     },
 
     clearDiorama: function () {
-        this.spawnedModels.forEach(model => model.remove());
+        this.spawnedModels.forEach((model) => {
+            disposeModelResources(model);
+            model.remove();
+        });
         this.spawnedModels = [];
     },
 
     remove: function () {
+        if (this.unloadTimer) {
+            clearTimeout(this.unloadTimer);
+        }
+        this.el.removeEventListener('markerFound', this.onMarkerFound);
+        this.el.removeEventListener('markerLost', this.onMarkerLost);
         this.clearDiorama();
     }
 });
@@ -219,6 +267,33 @@ function switchDiorama(dioramaName, markerName) {
         marker.setAttribute('diorama', dioramaName);
     }
 }
+
+function disposeModelResources(model) {
+    const mesh = model.getObject3D('mesh');
+    if (!mesh) return;
+
+    mesh.traverse((node) => {
+        if (!node.isMesh) return;
+
+        if (node.geometry) {
+            node.geometry.dispose();
+        }
+
+        if (node.material) {
+            const materials = Array.isArray(node.material) ? node.material : [node.material];
+            materials.forEach((mat) => {
+                for (const key of Object.keys(mat)) {
+                    const value = mat[key];
+                    if (value && typeof value === 'object' && value.isTexture) {
+                        value.dispose();
+                    }
+                }
+                mat.dispose();
+            });
+        }
+    });
+}
+
 // animations
 
 function toggleAnimation(
