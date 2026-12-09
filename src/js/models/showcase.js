@@ -54,3 +54,13 @@ window.DioramaRegistry.push(
         scale: '0.5 0.5 0.5',
     }
 );
+
+window.DioramaRegistry.push(
+    {
+        diorama: '20s',
+        src: 'src/models/modern/modern.gltf',
+        position: '0 1.5 0',
+        rotation: '-90 0 0',
+        scale: '2 2 2',
+    }
+);
